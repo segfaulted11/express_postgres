@@ -1,5 +1,6 @@
 import express, { Application, Request, Response } from "express";
 import { initDB, pool } from "./db";
+import { userRoute } from "./modules/users/user.routes";
 const app: Application = express();
 
 // Middleware
@@ -18,31 +19,8 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 //post route (create users)
-app.post("/api/v1/users", async (req: Request, res: Response) => {
-  try {
-    //getting the data client provided
-    const { name, email, password, age } = req.body;
+app.use("/api/v1/users",userRoute)
 
-    //inserting data into the database
-    const result = await pool.query(
-      `
-        insert into users(name,email,password,age) values ($1,$2,$3,$4) returning *
-        `,
-      [name, email, password, age],
-    );
-    res.status(201).json({
-      success: true,
-      message: "user created!",
-      data: result.rows[0],
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error?.message,
-      error: error,
-    });
-  }
-});
 
 //get (get all users) route
 app.get("/api/v1/users", async (req: Request, res: Response) => {
