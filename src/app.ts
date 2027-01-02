@@ -1,6 +1,7 @@
 import express, { Application, Request, Response } from "express";
-import { initDB, pool } from "./db";
+import { initDB } from "./db";
 import { userRoute } from "./modules/users/user.routes";
+import { profileRoute } from "./modules/profile/profile.routes";
 const app: Application = express();
 
 // Middleware
@@ -10,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 //calling the database
 initDB();
 
-// root route
+// root endpoint
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
@@ -18,8 +19,10 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-//users route
+//users enpoint
 app.use("/api/v1/users", userRoute);
 
+//profile endpoint
+app.use("/api/v1/profile",profileRoute);
 
 export default app;
